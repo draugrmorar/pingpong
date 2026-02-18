@@ -1,0 +1,5 @@
+GRPC localhost:8080/pingpong.Ping/Ping
+
+{
+  "ping": "ping"
+}
