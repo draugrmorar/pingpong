@@ -7,6 +7,7 @@ import (
 	"pingpong/grpcserver"
 
 	"google.golang.org/grpc"
+	"google.golang.org/grpc/reflection"
 )
 
 type App struct {
@@ -18,6 +19,7 @@ type App struct {
 func New(log *slog.Logger, port int) *App {
 	grpcServer := grpc.NewServer()
 	grpcserver.Register(grpcServer)
+	reflection.Register(grpcServer)
 	return &App{
 		log:  log,
 		grpc: grpcServer,

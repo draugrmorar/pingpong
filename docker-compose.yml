@@ -1,0 +1,14 @@
+version: '3.8'
+
+services:
+  grpc-server:
+    build: .
+    container_name: pingpong
+    ports:
+      - "50051:50051"
+      - "9091:9091"
+    environment:
+      - PORT=50051
+      - PORT=9091
+      - HOST=0.0.0.0
+    restart: unless-stopped

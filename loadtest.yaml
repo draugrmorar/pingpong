@@ -1,0 +1,28 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: grpc-load-test
+spec:
+  template:
+    spec:
+      containers:
+        - name: ghz
+          image: alpine:latest
+          command:
+            - sh
+            - -c
+            - |
+              echo "📦 Устанавливаем ghz..."
+              apk add --no-cache curl
+              curl -L https://github.com/bojand/ghz/releases/download/v0.120.0/ghz-linux-x86_64.tar.gz | tar xz
+              mv ghz /usr/local/bin/
+              
+              echo "🚀 Запускаем тест..."
+              sleep 2
+              ghz --insecure \
+                --call pingpong.Ping/Ping \
+                -d '{"ping":"ping"}' \
+                --rps=50 \
+                --duration=30s \
+                grpc-server:50051 || echo "❌ Ошибка подключения к grpc-server"
+      restartPolicy: Never
